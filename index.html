@@ -367,6 +367,38 @@ a { color: inherit; }
   font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px -8px #000c;
 }
 
+/* ---------- splash ---------- */
+body.locked { overflow: hidden; }
+.splash {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; text-align: center;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(28px + var(--safe-b));
+  background:
+    radial-gradient(60% 45% at 50% 38%, #2b63ff59 0%, transparent 70%),
+    radial-gradient(40% 30% at 80% 85%, #ffc21a1f 0%, transparent 70%),
+    var(--bg);
+  transition: opacity .45s ease, visibility .45s ease;
+}
+.splash.out { opacity: 0; visibility: hidden; }
+.splash-in { width: min(100%, 400px); display: grid; justify-items: center; }
+.splash-logo {
+  width: min(58vw, 230px); height: auto; border-radius: 50%;
+  filter: drop-shadow(0 20px 50px #2b63ff88);
+  animation: pop .7s cubic-bezier(.2,1.4,.4,1) both, bob 3.2s 1s ease-in-out infinite;
+}
+.splash h1 {
+  font-family: var(--display); font-weight: 700; line-height: 1;
+  font-size: clamp(34px, 10vw, 48px); margin: 26px 0 10px;
+  animation: rise .6s .15s ease both;
+}
+.splash h1 b { color: var(--gold); }
+.splash p { color: var(--muted); margin: 0 0 28px; animation: rise .6s .25s ease both; }
+.splash .cta { animation: rise .6s .35s ease both; }
+.splash small { display: block; margin-top: 16px; font-size: 12px; color: var(--dim); animation: rise .6s .45s ease both; }
+@keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
 /* reveal on scroll */
 .rv { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
 .rv.in { opacity: 1; transform: none; }
@@ -441,7 +473,18 @@ a { color: inherit; }
 </style>
 </head>
 
-<body>
+<body class="locked">
+
+<!-- SPLASH: tap Continue to open the site -->
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+  <div class="splash-in">
+    <picture><source srcset="img/logo-360.webp" type="image/webp"><img class="splash-logo" src="img/logo-360.png" width="230" height="230" alt="Perks Hub"></picture>
+    
+    
+    <button class="cta" id="continueBtn" type="button">Continue <svg class="ico"><use href="#i-arrow"/></svg></button>
+    <small>Tap continue to open Perks Hub</small>
+  </div>
+</div>
 
 <!-- icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -688,6 +731,16 @@ a { color: inherit; }
       location.href = "/go/" + btn.dataset.network + tail;
     });
   });
+
+  // Splash: hidden until "Continue" is tapped. Skipped when returning from /go.
+  const splash = $("splash");
+  function enter() {
+    splash.classList.add("out");
+    document.body.classList.remove("locked");
+    setTimeout(() => splash.remove(), 500);
+  }
+  $("continueBtn").addEventListener("click", enter);
+  if (qs.get("soon")) enter();
 
   // Back from /go with ?soon=<net> (no link saved yet).
   if (qs.get("soon")) say("Claims for this network open shortly. Please try again in a few minutes.");
