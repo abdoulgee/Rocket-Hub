@@ -7,7 +7,7 @@ export const NETWORKS = ['mtn', 'airtel', 'glo'];
 export const DEFAULT_CONFIG = {
   links: { mtn: '', airtel: '', glo: '' },
   subscribers: 0, // shown on the page only when > 0 (use your real number)
-    priceNote: 'Text STOP to 20016 to stop',
+
   testimonials: [], // [{ name, city, network, text }]
 };
 
