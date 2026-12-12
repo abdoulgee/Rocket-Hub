@@ -39,4 +39,4 @@ http.createServer(async (req, res) => {
     if (!res.headersSent) { res.writeHead(e.code === 'ENOENT' ? 404 : 500); }
     res.end(e.code === 'ENOENT' ? 'Not found' : 'Server error');
   }
-}).listen(PORT, () => console.log(`Rakumi Data → http://localhost:${PORT}  (admin: /admin)`));
+}).listen(PORT, () => console.log(`Perks Hub → http://localhost:${PORT}  (admin: /admin)`));

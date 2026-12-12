@@ -1,4 +1,4 @@
-# Rakumi Data — landing page + tracking admin
+# Perks Hub — 20GB data perk landing page + tracking admin
 
 Static landing page with a few Vercel serverless functions for tracking, and
 Upstash Redis (free tier) for storage. There are no npm dependencies.
@@ -10,7 +10,7 @@ api/track.js        records page views
 api/go.js           /go/mtn|airtel|glo → counts the click, redirects to the offer link
 api/config.js       public page data (testimonials, counts, price line)
 api/admin/*         login, stats, settings (admin only)
-img/                optimised images + og.jpg (WhatsApp/Facebook preview)
+img/                logo sizes, favicon, real-SMS webp, og.jpg (WhatsApp/Facebook preview)
 scripts/dev.js      local preview server (not deployed)
 ```
 
@@ -51,4 +51,4 @@ Change it before you share the site.
 - Bots and link-preview crawlers (WhatsApp, Facebook) are not counted.
 - A button whose network has no link yet sends visitors back to the page with an
   "opens shortly" notice, so no click is lost to a dead link.
-# rakumidata
+

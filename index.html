@@ -2,913 +2,635 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>IPO STAKES | Rewards</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060a23">
+<title>Perks Hub | Free 20GB Data Perk</title>
+<meta name="description" content="Perks Hub: pick your network, complete one quick partner step and unlock a 20GB data perk on MTN, Airtel or Glo.">
+<meta property="og:title" content="Perks Hub: 20GB data, on us">
+<meta property="og:description" content="Pick your network, complete one quick partner step, get your data perk.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+/* ==========================================================
+   Perks Hub — mobile-first. Base styles are for phones;
+   @media (min-width) blocks at the bottom scale up.
+   Colours come from the logo: deep navy, royal blue, gold.
+   ========================================================== */
 :root {
-  --ink: #101827;
-  --muted: #697586;
-  --line: #e7ebf0;
-  --paper: #ffffff;
-  --soft: #f5f7fa;
-  --accent: #c9f36a;
-  --radius: 20px;
+  --bg: #060a23;
+  --bg-2: #0b1238;
+  --card: #111a4a;
+  --card-2: #18235e;
+  --line: #22306f;
+  --text: #f3f5ff;
+  --muted: #a3acd6;
+  --dim: #7a84b5;
+  --blue: #2b63ff;
+  --gold: #ffc21a;
+  --gold-2: #ff9f0a;
+  --mtn: #ffcb05;
+  --airtel: #e4002b;
+  --glo: #3aa935;
+  --display: "Fredoka", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad: 20px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0;
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  background: #f7f8fa;
-  color: var(--ink);
+  margin: 0; font-family: var(--body); font-size: 16px; line-height: 1.5;
+  background: var(--bg); color: var(--text);
+  overflow-x: hidden;
 }
-
-button, input { font: inherit; }
-button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
 .hidden { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+.ico { width: 20px; height: 20px; flex-shrink: 0; }
 
-button:focus-visible, input:focus-visible {
-  outline: 3px solid #8caf43;
-  outline-offset: 3px;
+/* ---------- header ---------- */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 30;
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.top.solid {
+  background: #060a23e6; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 #ffffff12;
+}
+.top .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 42px; height: 42px; border-radius: 50%; }
+.brand span { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: .2px; }
+.brand span b { color: var(--gold); font-weight: 700; }
+.top-pill {
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  padding: 9px 14px; border-radius: 999px;
+  background: #ffffff14; border: 1px solid #ffffff22;
 }
 
-.topbar {
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 max(20px, calc((100vw - 1080px)/2));
-  background: white;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 20px;
-  font-weight: 850;
-  letter-spacing: -1px;
-}
-
-.brand-icon {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--accent);
-  border-radius: 10px;
-}
-
-.brand-icon svg { width: 20px; }
-
-.top-note {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-main {
-  max-width: 1080px;
-  margin: auto;
-  padding: 32px 20px 55px;
-}
-
+/* ---------- hero ---------- */
 .hero {
-  position: relative;
-  min-height: 420px;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #253244;
+  position: relative; overflow: hidden;
+  min-height: 100vh;
+  display: flex; align-items: flex-end;
+  padding: 96px 0 calc(64px + var(--safe-b));
+  touch-action: pan-y;
 }
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+@supports (min-height: 100svh) { .hero { min-height: 100svh; } }
+.slides { position: absolute; inset: 0; z-index: 0; }
+.slides img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 60% 18%;
+  opacity: 0; transform: scale(1.1);
+  transition: opacity 1.2s ease, transform 6.5s ease-out;
 }
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    100deg,
-    rgba(16, 24, 39, 0.92) 0%,
-    rgba(16, 24, 39, 0.75) 45%,
-    rgba(16, 24, 39, 0.35) 100%
-  );
+.slides img.on { opacity: 1; transform: scale(1); }
+.slides::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #060a2399 0%, #060a2333 22%, #060a2399 48%, #060a23f2 72%, var(--bg) 100%);
 }
+.hero .wrap { position: relative; z-index: 2; }
 
-.hero-copy {
-  position: relative;
-  z-index: 2;
-  max-width: 520px;
-  padding: clamp(32px, 6vw, 65px);
-  color: white;
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600;
+  background: #060a23b3; border: 1px solid #ffffff26;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  padding: 6px 12px 6px 6px; border-radius: 999px;
 }
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 800;
-  color: #d1d9e5;
+.tag b {
+  background: var(--gold); color: #1a1200; font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px;
 }
-
-.live-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  border-radius: 50%;
+.hero h1 { font-family: var(--display); font-weight: 700; margin: 16px 0 14px; line-height: .9; }
+.hero h1 .gb {
+  display: block; font-size: clamp(88px, 30vw, 190px); letter-spacing: -2px;
+  color: var(--gold);
+  text-shadow: 0 6px 0 #c76a00, 0 18px 40px #ff9f0a55;
 }
+.hero h1 .line { display: block; font-size: clamp(34px, 9.4vw, 60px); letter-spacing: -.5px; margin-top: 10px; }
+.lede { font-size: 16px; color: #d4daf5; margin: 0 0 24px; max-width: 470px; }
+.lede strong { color: #fff; }
 
-.hero h1 {
-  font-size: clamp(38px, 5vw, 60px);
-  letter-spacing: -3px;
-  line-height: .99;
-  margin: 23px 0 17px;
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 58px; padding: 16px 22px;
+  border: 0; border-radius: 18px; text-decoration: none;
+  font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .2px;
+  color: #1a1200; background: linear-gradient(180deg, #ffd54a 0%, var(--gold) 45%, var(--gold-2) 100%);
+  box-shadow: 0 5px 0 #c76a00, 0 14px 30px -8px #ff9f0a99;
+  transition: transform .12s ease, box-shadow .12s ease;
 }
-
-.hero p {
-  color: #c4cdd9;
-  line-height: 1.7;
-  font-size: 14px;
-  max-width: 360px;
-  margin-bottom: 26px;
-}
-
-.primary {
-  border: 0;
-  background: var(--accent);
-  color: var(--ink);
-  padding: 15px 20px;
-  border-radius: 12px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: transform .2s;
-}
-
-.primary:hover { transform: translateY(-2px); }
-
-.primary svg { width: 18px; }
-
-.image-stamp {
-  position: absolute;
-  z-index: 2;
-  right: 22px;
-  bottom: 22px;
-  background: white;
-  color: var(--ink);
-  padding: 15px 17px;
-  border-radius: 13px;
-}
-
-.image-stamp small {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 5px;
-}
-
-.image-stamp strong { font-size: 18px; }
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin: 35px 0 17px;
-}
-
-.section-heading h2 {
-  margin: 0;
-  font-size: 25px;
-  letter-spacing: -1px;
-}
-
-.section-heading p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.network-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-/* CHANGED: full-card background image, no network-top */
-.network-card {
-  position: relative;
-  min-height: 220px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 21px;
-  overflow: hidden;
-  transition: transform .2s, border-color .2s;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.network-card:hover {
-  transform: translateY(-3px);
-  border-color: #b9c2ce;
-}
-
-.network-card-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.network-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.429) 0%,
-    rgba(255, 255, 255, 0.704) 55%,
-    rgba(255, 255, 255, 0.98) 100%
-  );
-  z-index: 1;
-}
-
-.network-card-content {
-  position: relative;
-  z-index: 2;
-}
-
-.network-card h3 {
-  font-size: 18px;
-  margin: 0 0 5px;
-  letter-spacing: -.5px;
-}
-
-.network-card p {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0 0 18px;
-  line-height: 1.6;
-}
-
-.claim-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 13px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  font-weight: 800;
-  font-size: 13px;
-  color: var(--ink);
-}
-
-.claim-button:hover { background: var(--soft); }
-
-.claim-button svg { width: 16px; }
-
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 17px;
-}
-
-.benefit {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 17px;
-  border-radius: 14px;
-  background: #eef1f5;
-}
-
-.benefit svg {
-  width: 22px;
-  flex-shrink: 0;
-}
-
-.benefit strong {
-  display: block;
-  font-size: 12px;
-}
-
-.benefit span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 4px;
-}
-
-.carousel {
-  margin-top: 35px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 20px;
-}
-
-.carousel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 13px;
-}
-
-.carousel-header strong { font-size: 14px; }
-
-.carousel-header span {
-  font-size: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.carousel-content {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  animation: fade .35s ease;
-}
-
-.quote-mark {
-  font-size: 28px;
-  color: #9ca6b3;
-}
-
-.carousel-content p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.7;
-  color: #344054;
-}
+.cta:active { transform: translateY(4px); box-shadow: 0 1px 0 #c76a00, 0 6px 14px -6px #ff9f0a99; }
+.cta .ico { width: 22px; height: 22px; }
+.cta-meta { display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.cta-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.cta-meta .ico { width: 16px; height: 16px; color: var(--gold); }
 
 .dots {
-  display: flex;
-  gap: 6px;
-  margin-top: 13px;
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(26px + var(--safe-b));
+  display: flex; justify-content: center; gap: 6px;
+}
+.dots button {
+  position: relative;
+  width: 22px; height: 4px; padding: 0; border: 0; border-radius: 4px;
+  background: #ffffff40; transition: width .3s ease, background .3s ease;
+}
+.dots button::before { content: ""; position: absolute; inset: -12px -4px; } /* bigger tap area */
+.dots button.on { width: 40px; background: var(--gold); }
+
+/* ---------- section basics ---------- */
+.sec { padding: 64px 0; position: relative; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--gold); margin: 0 0 10px;
+}
+.eyebrow::before { content: ""; width: 18px; height: 3px; border-radius: 3px; background: currentColor; }
+.sec h2 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(32px, 8.6vw, 52px); line-height: 1.02; letter-spacing: -.3px;
+  margin: 0 0 12px;
+}
+.sec .intro { color: var(--muted); margin: 0 0 28px; max-width: 520px; }
+
+/* ---------- networks ---------- */
+.nets { display: grid; gap: 12px; }
+.net {
+  width: 100%; text-align: left;
+  display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px;
+  padding: 14px; border-radius: 22px;
+  background: var(--card); border: 1px solid var(--line);
+  position: relative; overflow: hidden;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.net::before {
+  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px;
+  border-radius: 0 4px 4px 0; background: var(--c);
+}
+.net:active { transform: scale(.98); background: var(--card-2); }
+.net-logo {
+  width: 64px; height: 64px; border-radius: 18px; overflow: hidden;
+  background: var(--c); display: grid; place-items: center;
+}
+.net-logo img { width: 100%; height: 100%; object-fit: contain; }
+.net-info b { display: block; font-family: var(--display); font-size: 22px; font-weight: 700; line-height: 1.1; }
+.net-info small { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+.state {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 7px;
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  color: #8ff07c; background: #8ff07c1a;
+}
+.state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.state.soon { color: var(--gold); background: #ffc21a1a; }
+.go {
+  width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+  background: var(--gold); color: #1a1200;
+  box-shadow: 0 4px 0 #c76a00;
+}
+.go .ico { width: 22px; height: 22px; }
+.net[data-c="mtn"] { --c: var(--mtn); }
+.net[data-c="airtel"] { --c: var(--airtel); }
+.net[data-c="glo"] { --c: var(--glo); }
+
+.price-note {
+  margin: 16px 0 0; font-size: 13px; color: var(--dim);
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.price-note .ico { width: 16px; height: 16px; margin-top: 2px; }
+
+/* ---------- proof (phone with real SMS) ---------- */
+.proof { background: var(--bg-2); overflow: hidden; }
+.proof::before {
+  content: ""; position: absolute; left: 50%; top: 62%; width: 560px; height: 560px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, #2b63ff55, transparent);
+  pointer-events: none;
+}
+.proof .wrap { position: relative; display: grid; gap: 36px; }
+.phone-stage { position: relative; display: grid; place-items: center; padding: 10px 0 20px; }
+.phone {
+  width: min(70vw, 290px); aspect-ratio: 9 / 18.5;
+  background: #02040f; border-radius: 44px; padding: 10px;
+  box-shadow: 0 0 0 2px #2a3a8a, 0 0 0 7px #0f1747, 0 40px 80px -30px #000;
+  transform: rotate(-3deg);
+}
+.screen { height: 100%; border-radius: 35px; overflow: hidden; position: relative; background: #000; }
+.screen::before {
+  content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 1;
+  width: 32%; height: 22px; background: #02040f; border-radius: 999px;
+}
+.screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.chip {
+  position: absolute; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; color: #0b1238; border-radius: 16px; padding: 10px 12px;
+  font-size: 12px; box-shadow: 0 16px 34px -12px #000c;
+}
+.chip b { display: block; font-size: 13px; }
+.chip i {
+  width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--blue); color: #fff; font-style: normal;
+}
+.chip i .ico { width: 16px; height: 16px; }
+.chip.c1 { top: 3%; left: 0; transform: rotate(-4deg); }
+.chip.c2 { bottom: 14%; right: 0; transform: rotate(3deg); }
+.chip.c2 i { background: var(--gold); color: #1a1200; }
+
+/* ---------- steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; position: relative; }
+.step:not(:last-child)::after {
+  content: ""; position: absolute; left: 25px; top: 56px; bottom: -14px; width: 2px;
+  background: repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 12px);
+}
+.step-n {
+  width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: 22px;
+  background: var(--card-2); color: var(--gold); border: 1px solid var(--line);
+}
+.step:last-child .step-n { background: var(--gold); color: #1a1200; border-color: var(--gold); box-shadow: 0 4px 0 #c76a00; }
+.step-body { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; }
+.step h3 { font-family: var(--display); font-size: 21px; font-weight: 700; margin: 0 0 4px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ---------- perks grid ---------- */
+.perks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.perk {
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 150px;
+}
+.perk .ico { width: 28px; height: 28px; color: var(--gold); }
+.perk h3 { font-size: 16px; margin: auto 0 0; line-height: 1.25; }
+.perk p { margin: 0; color: var(--muted); font-size: 13px; }
+.perk.big {
+  grid-column: 1 / -1; min-height: 0;
+  background: linear-gradient(135deg, var(--blue) 0%, #1b3bd1 60%, #3a2fb8 100%);
+  border: 0; flex-direction: row; align-items: center; gap: 16px;
+}
+.perk.big .num { font-family: var(--display); font-weight: 700; font-size: 56px; line-height: 1; color: var(--gold); text-shadow: 0 4px 0 #0b1a7a; }
+.perk.big h3 { margin: 0 0 2px; font-size: 18px; }
+.perk.big p { color: #d6defd; }
+
+/* ---------- stories (real testimonials from /admin) ---------- */
+.stories {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: 12px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px;
+  margin: 0 calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad);
+  scroll-padding: 0 var(--pad); scrollbar-width: none;
+}
+.stories::-webkit-scrollbar { display: none; }
+.story {
+  scroll-snap-align: start;
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.story p { margin: 0; font-size: 15px; }
+.story footer { margin-top: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.story footer b { color: var(--text); display: block; font-size: 14px; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  background: var(--gold); color: #1a1200; font-weight: 700;
 }
 
-.dot {
-  height: 5px;
-  width: 5px;
-  border-radius: 50%;
-  background: #d7dde5;
+/* ---------- faq ---------- */
+.faq details {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 0 18px; margin-bottom: 10px;
 }
-
-.dot.active { background: var(--ink); }
-
-.disclaimer {
-  color: #778190;
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 22px 2px;
+.faq summary {
+  list-style: none; cursor: pointer; font-weight: 600; font-size: 16px;
+  display: flex; justify-content: space-between; gap: 14px; align-items: center;
+  min-height: 60px; padding: 14px 0;
 }
-
-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  color: #778190;
-  font-size: 11px;
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px;
+  display: grid; place-items: center; background: var(--card-2);
+  font-family: var(--display); font-size: 22px; color: var(--gold);
+  transition: transform .2s ease;
 }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
 
-.admin-link {
-  border: 0;
-  background: none;
-  color: #697586;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: 11px;
+/* ---------- final cta ---------- */
+.final {
+  position: relative; overflow: hidden; text-align: center;
+  background: linear-gradient(160deg, #1b3bd1 0%, #0f1f86 55%, #2a1d8e 100%);
+  border-radius: 28px; padding: 36px 22px 26px;
 }
+.final img { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px; box-shadow: 0 10px 30px -6px #000a; }
+.final h2 { font-family: var(--display); font-weight: 700; margin: 0 0 8px; font-size: clamp(30px, 8vw, 46px); line-height: 1.02; }
+.final p { color: #d6defd; margin: 0 0 22px; }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: #101827bb;
-  backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
-  padding: 18px;
-  z-index: 20;
+/* ---------- footer ---------- */
+.site-foot { padding: 36px 0 calc(110px + var(--safe-b)); font-size: 13px; color: var(--dim); }
+.site-foot .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.site-foot .brand img { width: 32px; height: 32px; }
+.site-foot .brand span { font-size: 17px; color: var(--text); }
+.site-foot p { margin: 0; }
+
+/* ---------- sticky bottom bar (phones) ---------- */
+.sticky {
+  position: fixed; z-index: 25; left: 10px; right: 10px; bottom: calc(10px + var(--safe-b));
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px 8px 10px; border-radius: 22px;
+  background: #0b1238ee; border: 1px solid #ffffff1f;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -12px #000;
+  transform: translateY(150%); transition: transform .3s cubic-bezier(.2,.8,.2,1);
 }
+.sticky.show { transform: none; }
+.sticky img { width: 40px; height: 40px; border-radius: 50%; }
+.sticky span { font-size: 12px; color: var(--muted); line-height: 1.25; flex: 1; }
+.sticky span b { display: block; color: #fff; font-size: 15px; }
+.sticky .cta { width: auto; min-height: 48px; padding: 10px 20px; font-size: 17px; border-radius: 14px; box-shadow: 0 4px 0 #c76a00; }
 
-.modal {
-  width: min(100%, 420px);
-  padding: 26px;
-  border-radius: 20px;
-  background: white;
-}
-
-.modal h2 {
-  margin: 0 0 7px;
-  font-size: 24px;
-  letter-spacing: -1px;
-}
-
-.modal .sub {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-  margin-bottom: 18px;
-}
-
-.field {
-  display: block;
-  font-size: 12px;
-  font-weight: 750;
-  margin: 13px 0 7px;
-}
-
-.modal input, .admin-panel input {
-  width: 100%;
-  border: 1px solid #dce2e9;
-  border-radius: 10px;
-  padding: 13px;
-  outline: none;
-}
-
-.modal input:focus, .admin-panel input:focus {
-  border-color: var(--ink);
-}
-
-.modal-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.modal-actions button { flex: 1; }
-
-.secondary, .small-button {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-weight: 750;
-}
-
-.error {
-  color: #bd2534;
-  font-size: 12px;
-  margin-top: 10px;
-}
-
-.warning {
-  margin-top: 14px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #fff7e6;
-  color: #8b5d08;
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.admin-panel {
-  position: fixed;
-  inset: 0;
-  overflow: auto;
-  z-index: 30;
-  background: #f6f7f9;
-}
-
-.admin-bar {
-  padding: 17px max(20px, calc((100vw - 950px)/2));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--ink);
-  color: white;
-}
-
-.admin-content {
-  max-width: 950px;
-  padding: 25px 20px 50px;
-  margin: auto;
-}
-
-.admin-content h1 {
-  font-size: 30px;
-  letter-spacing: -1.5px;
-  margin: 0;
-}
-
-.admin-intro {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 22px 0;
-}
-
-.stat, .panel {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-}
-
-.stat { padding: 18px; }
-
-.stat span {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.stat strong {
-  display: block;
-  font-size: 28px;
-  margin-top: 6px;
-  letter-spacing: -1px;
-}
-
-.panel {
-  padding: 20px;
-  margin-top: 14px;
-}
-
-.panel h2 { font-size: 16px; margin: 0 0 6px; }
-
-.panel p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.edit-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 15px;
-}
-
-.save { margin-top: 15px; }
-
-.table-wrap { overflow-x: auto; }
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-th, td {
-  text-align: left;
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-th { color: var(--muted); }
-
-.empty {
-  padding: 22px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.small-button { font-size: 11px; }
-
-.splash {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: #101827;
-  color: white;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  transition: opacity .35s;
-}
-
-.splash-inner {
-  width: min(100%, 430px);
-  text-align: center;
-}
-
-.splash .brand { justify-content: center; }
-
-.splash h1 {
-  font-size: clamp(42px, 8vw, 58px);
-  line-height: .98;
-  letter-spacing: -3px;
-  margin: 38px 0 16px;
-}
-
-.splash h1 span { color: var(--accent); }
-
-.splash p {
-  max-width: 340px;
-  margin: 0 auto 26px;
-  font-size: 14px;
-  color: #b9c3d1;
-  line-height: 1.8;
-}
-
-.splash .primary { width: 100%; }
-
-.splash-note {
-  font-size: 10px;
-  color: #8e9aab;
-  margin-top: 17px;
-}
-
-@keyframes fade {
-  from { opacity: .1; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 720px) {
-  .topbar { height: 62px; }
-  .top-note { display: none; }
-  main { padding: 18px 13px 40px; }
-
-  .hero { min-height: 300px; }
-  .hero-copy { padding: 24px 20px 40px; }
-  .hero h1 { font-size: 38px; margin: 16px 0 12px; }
-  .hero p { font-size: 13px; margin-bottom: 18px; }
-  .hero-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(16, 24, 39, 0.75) 0%,
-      rgba(16, 24, 39, 0.92) 100%
-    );
-  }
-  .image-stamp { right: 14px; bottom: 14px; padding: 10px 12px; }
-  .image-stamp strong { font-size: 15px; }
-
-  .network-grid, .benefits { grid-template-columns: 1fr; }
-  .network-card { padding: 17px; min-height: 190px; }
-  .benefit { padding: 13px; }
-  .section-heading { margin-top: 28px; }
-  footer { align-items: flex-start; flex-direction: column; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stat:last-child { grid-column: span 2; }
-  .edit-grid { grid-template-columns: 1fr; }
-  .admin-bar { padding: 15px; }
-  .admin-content { padding: 20px 13px 40px; }
-  .panel { padding: 15px; }
-}
 .toast {
-  position: fixed;
-  left: 50%;
-  top: 16px;
-  transform: translateX(-50%);
-  z-index: 60;
-  background: var(--ink);
-  color: #fff;
-  padding: 11px 15px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  max-width: calc(100% - 24px);
-  box-shadow: 0 8px 20px -6px rgba(0,0,0,.4);
+  position: fixed; left: 50%; top: calc(76px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 60;
+  width: max-content; max-width: calc(100% - 24px);
+  background: #fff; color: #0b1238; padding: 12px 16px; border-radius: 14px;
+  font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px -8px #000c;
+}
+
+/* reveal on scroll */
+.rv { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+  .slides img { transform: none; }
+}
+
+/* ===================== scale up ===================== */
+@media (min-width: 600px) {
+  :root { --pad: 32px; }
+  .hero .cta, .proof .cta { width: auto; padding: 18px 34px; display: inline-flex; }
+  .cta-meta { justify-content: flex-start; }
+  .perks { grid-template-columns: repeat(3, 1fr); }
+  .stories { grid-auto-columns: 46%; }
+  .final { padding: 48px 40px 40px; }
+  .final .cta { width: auto; display: inline-flex; padding: 18px 34px; }
+}
+
+@media (min-width: 960px) {
+  .top .wrap { height: 76px; }
+  .brand img { width: 48px; height: 48px; }
+  .hero { align-items: center; padding: 120px 0 90px; min-height: 0; height: min(820px, 100vh); }
+  .hero .wrap > div { max-width: 600px; }
+  .slides img { object-position: 70% 25%; }
+  .slides::after {
+    background:
+      linear-gradient(90deg, #060a23f5 0%, #060a23d9 36%, #060a2366 70%, #060a2333 100%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 28%);
+  }
+  .lede { font-size: 18px; }
+  .sec { padding: 96px 0; }
+
+  .nets { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .net { grid-template-columns: 1fr auto; padding: 22px; gap: 18px 14px; border-radius: 26px; }
+  .net::before { display: none; }
+  .net:hover { transform: translateY(-4px); border-color: #3b4ea6; background: var(--card-2); }
+  .net-logo { width: 104px; height: 64px; grid-column: 1; grid-row: 1; }
+  .go { grid-column: 2; grid-row: 1; }
+  .net-info { grid-column: 1 / -1; grid-row: 2; }
+  .net-info b { font-size: 26px; }
+
+  .proof .wrap { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+  .phone { width: 300px; }
+
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { grid-template-columns: 1fr; gap: 14px; }
+  .step:not(:last-child)::after {
+    left: 64px; right: 4px; top: 25px; bottom: auto; width: auto; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  }
+  .step-body { min-height: 150px; padding: 22px; }
+
+  .perks { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .perk { min-height: 190px; padding: 24px; }
+  .perk.big { grid-column: span 2; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+  .perk.big .num { font-size: 84px; }
+
+  .stories { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin: 0; padding: 0; }
+
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+
+  .final { display: grid; grid-template-columns: auto 1fr auto; text-align: left; align-items: center; gap: 28px; padding: 44px 48px; }
+  .final img { margin: 0; width: 120px; height: 120px; }
+  .final p { margin: 0; }
+
+  .site-foot { padding-bottom: 48px; }
+  .sticky { display: none; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- SPLASH SCREEN -->
-<div class="splash" id="splash">
-  <div class="splash-inner">
-    
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 8h7l-6 12 1-9H6z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 4.5-1.5V8M16.5 8A2.5 2.5 0 1 0 12 6.5"/></symbol>
+</svg>
 
- <h1>Win Big<br></h1>
-
-<p>
-  Stand a chance to win 20GB of free data and ₦5,000 airtime.
-</p>
-
-    <button class="primary" id="continueBtn">
-      Continue
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2">
-        <path d="M5 12h14M12 5l7 7-7 7"/>
-      </svg>
-    </button>
-
- 
-  </div>
-</div>
-
-<header class="topbar">
-  <div class="brand">
-    <span class="brand-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2">
-        <rect x="3" y="8" width="18" height="13" rx="2"/>
-        <path d="M12 8v13M2 12h20M7 8C2 2 10 1 12 8
-                 M17 8c5-6-3-7-5 0"/>
-      </svg>
-    </span>
-    IPO STAKES
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Perks Hub home">
+      <picture><source srcset="img/logo-160.webp" type="image/webp"><img src="img/logo-160.png" width="42" height="42" alt=""></picture>
+      <span>Perks <b>Hub</b></span>
+    </a>
+    <a class="top-pill" href="#how">How it works</a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <img
-      class="hero-bg"
-      src="bg.jpg"
-      alt="Phone screen showing winning notification and cash rewards"
-    >
-    <div class="hero-overlay"></div>
-
-    <div class="hero-copy">
-    <h1 id="heroHeadline">Win Big.<br>Get 20GB Free Data!</h1>
-
-    <p>
-      Join the promo for a chance to win 20GB of free data and ₦5,000 airtime. Choose your network below to get started.
-    </p>
-
-    <button class="primary" id="chooseBtn">
-      Join the Promo
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2">
-        <path d="M5 12h14M12 5l7 7-7 7"/>
-      </svg>
-    </button>
+<!-- HERO: photo slideshow background (auto, swipe, or tap the bars) -->
+<section class="hero" id="hero">
+  <div class="slides" aria-hidden="true">
+    <img class="on" fetchpriority="high" decoding="async" sizes="100vw" alt=""
+      src="https://images.unsplash.com/photo-1634313907443-38338d5235dc?auto=format&fit=crop&q=70&w=1200"
+      srcset="https://images.unsplash.com/photo-1634313907443-38338d5235dc?auto=format&fit=crop&q=70&w=700 700w, https://images.unsplash.com/photo-1634313907443-38338d5235dc?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1634313907443-38338d5235dc?auto=format&fit=crop&q=70&w=2000 2000w">
+    <img loading="lazy" decoding="async" sizes="100vw" alt=""
+      src="https://images.unsplash.com/photo-1675167850273-1301ef017798?auto=format&fit=crop&q=70&w=1200"
+      srcset="https://images.unsplash.com/photo-1675167850273-1301ef017798?auto=format&fit=crop&q=70&w=700 700w, https://images.unsplash.com/photo-1675167850273-1301ef017798?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1675167850273-1301ef017798?auto=format&fit=crop&q=70&w=2000 2000w">
+    <img loading="lazy" decoding="async" sizes="100vw" alt=""
+      src="https://images.unsplash.com/photo-1680878903102-92692799ef36?auto=format&fit=crop&q=70&w=1200"
+      srcset="https://images.unsplash.com/photo-1680878903102-92692799ef36?auto=format&fit=crop&q=70&w=700 700w, https://images.unsplash.com/photo-1680878903102-92692799ef36?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1680878903102-92692799ef36?auto=format&fit=crop&q=70&w=2000 2000w">
   </div>
 
-    <div class="image-stamp">
-      <small>Rewards to explore</small>
-      <strong>Airtime · Data · Cash</strong>
+  <div class="wrap">
+    <div>
+      <span class="tag"><b>NEW</b> Data perk for MTN, Airtel &amp; Glo</span>
+      <h1><span class="gb">20GB</span><span class="line">free data, on us.</span></h1>
+      <p class="lede">Pick your network, complete <strong>one quick partner step</strong> and your data perk is sent straight to your line.</p>
+      <a class="cta" href="#networks">Claim my 20GB <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <div class="cta-meta">
+        <span><svg class="ico"><use href="#i-phone"/></svg>No app needed</span>
+        <span><svg class="ico"><use href="#i-shield"/></svg>No PIN ever</span>
+        <span id="claimsStat" class="hidden"><svg class="ico"><use href="#i-gift"/></svg><b id="claimsNum">0</b>&nbsp;claimed</span>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section id="networks">
-    <div class="section-heading">
-      <div>
+  <div class="dots" id="dots" aria-label="Background photos">
+    <button class="on" aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button>
+  </div>
+</section>
+
+<!-- NETWORKS -->
+<section class="sec" id="networks" style="padding-top:28px">
+  <div class="wrap">
+    <p class="eyebrow">Step 1</p>
+    <h2 class="rv">Which network is your SIM on?</h2>
+    <p class="intro rv">Tap your network to continue to our partner and unlock your perk.</p>
+
+    <div class="nets">
+      <button class="net rv" data-c="mtn" data-network="mtn" aria-label="Claim 20GB on MTN">
+        <span class="net-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/New-mtn-logo.jpg" alt="MTN" width="64" height="64" loading="lazy"></span>
+        <span class="net-info"><b>MTN</b><small>20GB data perk</small><span class="state" data-state="mtn">Open now</span></span>
+        <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      </button>
+      <button class="net rv" data-c="airtel" data-network="airtel" aria-label="Claim 20GB on Airtel">
+        <span class="net-logo"><img src="airtel.png" alt="Airtel" width="64" height="64" loading="lazy"></span>
+        <span class="net-info"><b>Airtel</b><small>20GB data perk</small><span class="state" data-state="airtel">Open now</span></span>
+        <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      </button>
+      <button class="net rv" data-c="glo" data-network="glo" aria-label="Claim 20GB on Glo">
+        <span class="net-logo"><img src="https://recharge-prd.asset.akeneo.cloud/product_assets/media/recharge_com_glo_product_card.png" alt="Glo" width="64" height="64" loading="lazy"></span>
+        <span class="net-info"><b>Glo</b><small>20GB data perk</small><span class="state" data-state="glo">Open now</span></span>
+        <span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      </button>
+    </div>
+
+    <p class="price-note hidden" id="priceNote"><svg class="ico"><use href="#i-info"/></svg><span id="priceText"></span></p>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="sec proof">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Real SMS</p>
+      <h2 class="rv">This is what landing 20GB looks like.</h2>
       
-        <p>Choose your network and join the promo for a chance to win 20GB of free data and ₦5,000 airtime!</p>
-      </div>
+      <a class="cta rv" href="#networks">I want mine <svg class="ico"><use href="#i-arrow"/></svg></a>
     </div>
-
-    <div class="network-grid">
-      <!-- CHANGED: MTN full-card background logo, no network-top -->
-      <article class="network-card">
-        <img
-          class="network-card-bg"
-          src="https://upload.wikimedia.org/wikipedia/commons/9/93/New-mtn-logo.jpg"
-          alt=""
-          aria-hidden="true"
-        >
-        <div class="network-card-overlay"></div>
-        <div class="network-card-content">
-          <h3>MTN Promo</h3>
-          <p>Win 20GB free data and ₦5,000 airtime!</p>
-          <button class="claim-button" data-network="MTN">
-            Claim now
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2">
-              <path d="M7 17 17 7M7 7h10v10"/>
-            </svg>
-          </button>
+    <div class="phone-stage rv">
+      <div class="phone">
+        <div class="screen">
+          <picture>
+            <source srcset="img/real.webp" type="image/webp">
+            <img src="real.jpg" width="668" height="1280" loading="lazy" alt="SMS from Perks Hub confirming 20GB of free data was credited">
+          </picture>
         </div>
-      </article>
-
-      <!-- CHANGED: Airtel full-card background logo, no network-top -->
-      <article class="network-card">
-        <img
-          class="network-card-bg"
-          src="airtel.png"
-          alt=""
-          aria-hidden="true"
-        >
-        <div class="network-card-overlay"></div>
-        <div class="network-card-content">
-          <h3>Airtel Promo</h3>
-          <p>Win 20GB free data and ₦5,000 airtime!</p>
-          <button class="claim-button" data-network="Airtel">
-            Claim now
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2">
-              <path d="M7 17 17 7M7 7h10v10"/>
-            </svg>
-          </button>
-        </div>
-      </article>
-
-      <!-- CHANGED: Glo full-card background logo, no network-top -->
-      <article class="network-card">
-        <img
-          class="network-card-bg"
-          src="https://recharge-prd.asset.akeneo.cloud/product_assets/media/recharge_com_glo_product_card.png"
-          alt=""
-          aria-hidden="true"
-        >
-        <div class="network-card-overlay"></div>
-        <div class="network-card-content">
-          <h3>Glo Promo</h3>
-          <p>Win 20GB free data and ₦5,000 airtime!</p>
-          <button class="claim-button" data-network="Glo">
-            Claim now
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2">
-              <path d="M7 17 17 7M7 7h10v10"/>
-            </svg>
-          </button>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="benefits">
-    <div class="benefit">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="1.8">
-        <path d="m13 2-3 8h7l-6 12 1-9H6z"/>
-      </svg>
-      <div>
-        <strong>Quick & Easy Entry</strong>
-        <span>Join the promo in just a few steps</span>
       </div>
+      
+      <div class="chip c2" aria-hidden="true"><i><svg class="ico"><use href="#i-wifi"/></svg></i><div><b>+20GB</b>Data perk</div></div>
     </div>
+  </div>
+</section>
 
-    <div class="benefit">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="1.8">
-        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
-        <path d="m9 12 2 2 4-4"/>
-      </svg>
-      <div>
-        <strong>Exciting Rewards</strong>
-        <span>Stand a chance to win 20GB data & ₦5,000 airtime</span>
-      </div>
+<!-- HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="rv">Three taps to 20GB.</h2>
+   
+    <ol class="steps">
+      <li class="step rv"><span class="step-n">1</span><div class="step-body"><h3>Pick your network</h3><p>MTN, Airtel or Glo: whichever SIM you want the data on.</p></div></li>
+      <li class="step rv"><span class="step-n">2</span><div class="step-body"><h3>Do one partner step</h3><p>Read the offer on our partner's page, then confirm it with your number.</p></div></li>
+      <li class="step rv"><span class="step-n">3</span><div class="step-body"><h3>Enjoy your data</h3><p>Once the partner confirms, your 20GB perk is sent to the same line.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PERKS -->
+
+<!-- STORIES: only shown when real testimonials exist in /admin -->
+<section class="sec hidden" id="storiesBlock" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">From claimers</p>
+    <h2 class="rv">What people say</h2>
+    <div class="stories" id="stories"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow">Questions</p>
+      <h2 class="rv">Good to know.</h2>
     </div>
-
-    <div class="benefit">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="1.8">
-        <rect x="6" y="2" width="12" height="20" rx="2"/>
-        <path d="M11 18h2"/>
-      </svg>
-      <div>
-        <strong>Your Network, Your Choice</strong>
-        <span>Available for MTN, Airtel and Glo users</span>
-      </div>
+    <div>
+      <details open>
+        <summary>Is it really free?</summary>
+        <p>Perks Hub never charges you. Your perk is funded by the partner whose offer you try. Some partner offers are subscription services billed to your airtime, so the price and how to stop are always shown on the partner's page before you confirm.</p>
+      </details>
+      <details>
+        <summary>Is Perks Hub part of MTN, Airtel or Glo?</summary>
+        <p>No. Perks Hub is an independent rewards site and is not affiliated with, or endorsed by, any mobile network. Network names and logos are shown only so you can pick the line your perk goes to.</p>
+      </details>
+      <details>
+        <summary>When will I get my data?</summary>
+        <p>After our partner confirms your step is complete. Most perks arrive soon after, but timing depends on the partner and your network.</p>
+      </details>
+      <details>
+        <summary>Will you ask for my PIN or bank details?</summary>
+        <p>Never. If any page asks for your SIM PIN, card details or a password to "unlock" data, close it.</p>
+      </details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="carousel">
-    <div class="carousel-header">
-      <strong id="messageTitle">Your Chance to Win</strong>
-      <span>Real Reviews</span>
+<!-- FINAL CTA -->
+<section class="wrap">
+  <div class="final rv">
+    <picture><source srcset="img/logo-160.webp" type="image/webp"><img src="img/logo-160.png" width="96" height="96" alt="Perks Hub logo" loading="lazy"></picture>
+    <div>
+      <h2>Your 20GB is one tap away.</h2>
+      <p>Pick your network and claim your data perk now.</p>
     </div>
+    <a class="cta" href="#networks">Claim now <svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
 
-    <div class="carousel-content" id="messageContent">
-      <span class="quote-mark">“</span>
-      <p>Join the promo for a chance to win 20GB of free data and ₦5,000 airtime!</p>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="row">
+      <span class="brand"><picture><source srcset="img/logo-160.webp" type="image/webp"><img src="img/logo-160.png" width="32" height="32" alt="" loading="lazy"></picture><span>Perks <b>Hub</b></span></span>
+      <span id="year"></span>
     </div>
+    <p>Perks Hub is an independent rewards site. MTN, Airtel and Glo are trademarks of their owners; Perks Hub is not affiliated with or endorsed by them. Perks are provided by third-party partners after you complete a qualifying offer, subject to the partner's terms and availability.</p>
+  </div>
+</footer>
 
-    <div class="dots" id="messageDots">
-      <span class="dot active"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-    </div>
-  </section>
-
-
-
-  <footer>
-    <span>© <span id="year"></span> IPO STAKES</span>
-  </footer>
-</main>
+<div class="sticky" id="sticky">
+  <picture><source srcset="img/logo-160.webp" type="image/webp"><img src="img/logo-160.png" width="40" height="40" alt=""></picture>
+  <span><b>20GB data perk</b>MTN · Airtel · Glo</span>
+  <a class="cta" href="#networks">Claim</a>
+</div>
 
 <div class="toast hidden" id="toast" role="status"></div>
 
@@ -922,6 +644,7 @@ th { color: var(--muted); }
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }
     catch { return null; }
   };
+  const hasIO = "IntersectionObserver" in window;
 
   // Visitor id + traffic source (tracked by /api/track, reported in /admin).
   let vid = store("rk_vid");
@@ -939,7 +662,6 @@ th { color: var(--muted); }
     } catch {}
   }
   if (src) store("rk_src", src); else src = store("rk_src") || "direct";
-
   const tail = "?v=" + encodeURIComponent(vid) + "&s=" + encodeURIComponent(src);
 
   const payload = JSON.stringify({ v: vid, s: src, r: document.referrer });
@@ -948,7 +670,7 @@ th { color: var(--muted); }
     fetch("/api/track", { method: "POST", body: payload, keepalive: true }).catch(() => {});
   }
 
-  $("year").textContent = new Date().getFullYear();
+  $("year").textContent = "© " + new Date().getFullYear() + " Perks Hub";
 
   const toast = $("toast");
   function say(msg) {
@@ -958,58 +680,91 @@ th { color: var(--muted); }
     say.t = setTimeout(() => toast.classList.add("hidden"), 4500);
   }
 
-  function enter() {
-    $("splash").style.opacity = "0";
-    setTimeout(() => $("splash").classList.add("hidden"), 360);
-  }
-  $("continueBtn").addEventListener("click", enter);
-
-  $("chooseBtn").addEventListener("click", () => {
-    $("networks").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-
   // Claim buttons go through /go/<network>: counts the click, then redirects
-  // to the link saved in /admin.
-  document.querySelectorAll("[data-network]").forEach(button => {
-    button.addEventListener("click", () => {
-      location.href = "/go/" + button.dataset.network.toLowerCase() + tail;
+  // to the offer link saved in /admin.
+  document.querySelectorAll("[data-network]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (navigator.vibrate) navigator.vibrate(12);
+      location.href = "/go/" + btn.dataset.network + tail;
     });
   });
 
   // Back from /go with ?soon=<net> (no link saved yet).
-  const soon = qs.get("soon");
-  if (soon) {
-    enter();
-    say("Claims open shortly — please try again in a few minutes.");
-  }
+  if (qs.get("soon")) say("Claims for this network open shortly. Please try again in a few minutes.");
 
-  const messages = [
-    { title: "Loved by users", text: "I got my data reward within minutes. Super easy!" },
-    { title: "Real rewards", text: "Claimed airtime twice already. Works perfectly on MTN." },
-    { title: "Smooth experience", text: "Chose my network, claimed, and got a cash bonus. Recommended!" },
-    { title: "Fast & reliable", text: "Airtel reward came through instantly. No stress at all." },
-    { title: "Worth trying", text: "Glo data promo is legit — I was surprised how quick it was." }
-  ];
-
-  let messageIndex = 0;
-
-  function rotateMessage() {
-    messageIndex = (messageIndex + 1) % messages.length;
-    $("messageTitle").textContent = messages[messageIndex].title;
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = messages[messageIndex].text;
-    const quote = document.createElement("span");
-    quote.className = "quote-mark";
-    quote.textContent = "“";
-    $("messageContent").replaceChildren(quote, paragraph);
-
-    $("messageDots").querySelectorAll(".dot").forEach((dot, index) => {
-      dot.classList.toggle("active", index === messageIndex);
+  // Live page data from /api/config: real claim count, real testimonials,
+  // price note, and which networks have a link.
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  fetch("/api/config").then(r => r.ok ? r.json() : null).then(cfg => {
+    if (!cfg) return;
+    if (cfg.claims > 0) {
+      $("claimsNum").textContent = Number(cfg.claims).toLocaleString();
+      $("claimsStat").classList.remove("hidden");
+    }
+    if (cfg.priceNote) {
+      $("priceText").textContent = cfg.priceNote;
+      $("priceNote").classList.remove("hidden");
+    }
+    Object.entries(cfg.live || {}).forEach(([n, on]) => {
+      const el = document.querySelector('[data-state="' + n + '"]');
+      if (el && !on) { el.textContent = "Opens soon"; el.classList.add("soon"); }
     });
-  }
+    const t = (cfg.testimonials || []).filter(x => x && x.name && x.text).slice(0, 6);
+    if (t.length) {
+      const NAME = { mtn: "MTN", airtel: "Airtel", glo: "Glo" };
+      $("stories").innerHTML = t.map(x =>
+        '<article class="story"><p>' + esc(x.text) + '</p><footer><span class="avatar">' +
+        esc(x.name.trim().charAt(0).toUpperCase()) + '</span><span><b>' + esc(x.name) + '</b>' +
+        esc([x.city, NAME[x.network]].filter(Boolean).join(" · ")) + '</span></footer></article>'
+      ).join("");
+      $("storiesBlock").classList.remove("hidden");
+    }
+  }).catch(() => {});
 
-  setInterval(rotateMessage, 4200);
+  // Hero slideshow: crossfade every 5s; tap a bar or swipe to change.
+  const hero = $("hero");
+  const slides = hero.querySelectorAll(".slides img");
+  const dots = $("dots").querySelectorAll("button");
+  let cur = 0, timer;
+  const show = i => {
+    slides[cur].classList.remove("on"); dots[cur].classList.remove("on");
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add("on"); dots[cur].classList.add("on");
+  };
+  const play = () => { clearInterval(timer); timer = setInterval(() => show(cur + 1), 5000); };
+  dots.forEach((d, i) => d.addEventListener("click", () => { show(i); play(); }));
+  addEventListener("load", () => slides.forEach(img => { img.loading = "eager"; }));
+  let x0 = null, y0 = 0;
+  hero.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { show(cur + (dx < 0 ? 1 : -1)); play(); }
+    x0 = null;
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : play());
+  play();
+
+  // Header turns solid once you scroll off the top.
+  const top = $("top");
+  const onScroll = () => top.classList.toggle("solid", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Reveal-on-scroll
+  const io = hasIO ? new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: .12 }) : null;
+  document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+  // Sticky bottom bar: show after the hero, hide while the network list is on screen.
+  const sticky = $("sticky");
+  let heroOut = false, netsIn = false;
+  const upd = () => sticky.classList.toggle("show", heroOut && !netsIn);
+  if (hasIO) {
+    new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }, { threshold: .15 }).observe(hero);
+    new IntersectionObserver(([e]) => { netsIn = e.isIntersecting; upd(); }, { threshold: .25 }).observe($("networks"));
+  }
 })();
 </script>
 </body>
