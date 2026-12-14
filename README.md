@@ -1,4 +1,4 @@
-# Perks Hub — 20GB data perk landing page + tracking admin
+# Rocket Hub — 20GB data perk landing page + tracking admin
 
 Static landing page with a few Vercel serverless functions for tracking, and
 Upstash Redis (free tier) for storage. There are no npm dependencies.
@@ -52,3 +52,4 @@ Change it before you share the site.
 - A button whose network has no link yet sends visitors back to the page with an
   "opens shortly" notice, so no click is lost to a dead link.
 
+# Rocket-Hub
